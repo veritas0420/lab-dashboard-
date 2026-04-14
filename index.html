@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lab Specimen Journey Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ═══════════════════════════════════════ HEADER ═══════════════════════ -->
+  <header class="app-header">
+    <div class="header-left">
+      <div class="brand">
+        <svg class="brand-icon" viewBox="0 0 32 32" fill="none">
+          <circle cx="16" cy="16" r="14" stroke="#38bdf8" stroke-width="2"/>
+          <path d="M10 16h12M16 10v12" stroke="#38bdf8" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="16" cy="16" r="4" fill="#38bdf8" opacity="0.4"/>
+        </svg>
+        <div>
+          <div class="brand-title">Lab Specimen Journey Dashboard</div>
+          <div class="brand-sub">University of Michigan Health — Laboratory Operations</div>
+        </div>
+      </div>
+    </div>
+    <div class="kpi-bar">
+      <div class="kpi-card">
+        <div class="kpi-value" id="kpi-orders">—</div>
+        <div class="kpi-label">Total Orders</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-value" id="kpi-tat">—</div>
+        <div class="kpi-label">Median TAT</div>
+      </div>
+      <div class="kpi-card kpi-warning">
+        <div class="kpi-value" id="kpi-cancel">—</div>
+        <div class="kpi-label">Cancellation Rate</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-value" id="kpi-accessions">—</div>
+        <div class="kpi-label">Unique Accessions</div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ══════════════════════════════════════ LAYOUT ════════════════════════ -->
+  <div class="app-layout">
+
+    <!-- ─────────────────────────── SIDEBAR ─────────────────────────────── -->
+    <aside class="sidebar">
+      <div class="sidebar-inner">
+
+        <div class="filter-section">
+          <div class="filter-label">Compare By</div>
+          <div class="radio-group" id="dimension-radios">
+            <label class="radio-item active" data-dim="location">
+              <span class="radio-dot"></span> Location
+            </label>
+            <label class="radio-item" data-dim="weekday">
+              <span class="radio-dot"></span> Day Type
+            </label>
+            <label class="radio-item" data-dim="test">
+              <span class="radio-dot"></span> Test Code
+            </label>
+          </div>
+        </div>
+
+        <div class="filter-section group-a-section">
+          <div class="filter-label">
+            <span class="group-dot" style="background:#3b82f6"></span>
+            Group A
+          </div>
+          <select class="filter-select" id="group-a-select"></select>
+          <div class="group-stat" id="group-a-stat"></div>
+        </div>
+
+        <div class="filter-section group-b-section">
+          <div class="filter-label">
+            <span class="group-dot" style="background:#f59e0b"></span>
+            Group B
+          </div>
+          <select class="filter-select" id="group-b-select"></select>
+          <div class="group-stat" id="group-b-stat"></div>
+        </div>
+
+        <div class="filter-section">
+          <div class="filter-label">Display Options</div>
+          <label class="toggle-row">
+            <span>Absolute time scale</span>
+            <div class="toggle-wrap">
+              <input type="checkbox" id="toggle-absolute" checked />
+              <span class="toggle-slider"></span>
+            </div>
+          </label>
+          <label class="toggle-row">
+            <span>Show cancellations</span>
+            <div class="toggle-wrap">
+              <input type="checkbox" id="toggle-defects" checked />
+              <span class="toggle-slider"></span>
+            </div>
+          </label>
+        </div>
+
+        <div class="filter-section">
+          <div class="filter-label">Stage Legend</div>
+          <div class="legend-list" id="stage-legend"></div>
+        </div>
+
+        <div class="sidebar-footer">
+          <div class="data-note">Data: 2025 calendar year<br>Source: UCHM Lab Systems</div>
+        </div>
+
+      </div>
+    </aside>
+
+    <!-- ─────────────────────────── MAIN ────────────────────────────────── -->
+    <main class="main-content">
+
+      <!-- Chart 1 -->
+      <section class="chart-card" id="section-timeline">
+        <div class="chart-header">
+          <div>
+            <h2 class="chart-title">Specimen Journey Timeline</h2>
+            <p class="chart-desc">
+              Median time per processing stage — <span id="tl-caption">comparing groups A &amp; B</span>
+            </p>
+          </div>
+          <div class="chart-meta" id="tl-meta"></div>
+        </div>
+        <div class="chart-body" id="timeline-chart"></div>
+      </section>
+
+      <!-- Chart 2 -->
+      <section class="chart-card" id="section-boxplot">
+        <div class="chart-header">
+          <div>
+            <h2 class="chart-title">TAT Distribution</h2>
+            <p class="chart-desc">Turnaround time spread per stage — box = IQR, whiskers = 10th–90th pct</p>
+          </div>
+          <div class="segmented-control" id="bp-stage-control">
+            <button class="seg-btn active" data-stage="all">All Stages</button>
+            <button class="seg-btn" data-stage="dur_total_tat">Total TAT</button>
+          </div>
+        </div>
+        <div class="chart-body" id="boxplot-chart"></div>
+      </section>
+
+      <!-- Chart 3 -->
+      <section class="chart-card" id="section-pareto">
+        <div class="chart-header">
+          <div>
+            <h2 class="chart-title">Cancellation Analysis</h2>
+            <p class="chart-desc">Order cancellations by location — Pareto curve shows cumulative impact</p>
+          </div>
+          <div class="segmented-control" id="pareto-view-control">
+            <button class="seg-btn active" data-view="count">Count</button>
+            <button class="seg-btn" data-view="rate">Rate %</button>
+          </div>
+        </div>
+        <div class="chart-body" id="pareto-chart"></div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Tooltip -->
+  <div class="tooltip" id="tooltip"></div>
+
+  <!-- Scripts — data first, then D3, then app -->
+  <script src="data/data.js"></script>
+  <script src="https://d3js.org/d3.v7.min.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/timeline.js"></script>
+  <script src="js/boxplot.js"></script>
+  <script src="js/pareto.js"></script>
+</body>
+</html>
