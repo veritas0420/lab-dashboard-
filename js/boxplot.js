@@ -2,29 +2,30 @@
    boxplot.js — TAT Distribution box-and-whisker plots
    ═══════════════════════════════════════════════════════════════════════════ */
 
-/* ── Box-plot statistics from array ────────────────────────────────────── */
-function calcBoxStats(values) {
-  const clean = values.filter(v => v != null && isFinite(v)).sort(d3.ascending);
-  if (clean.length < 4) return null;
-  const q1  = d3.quantile(clean, 0.25);
-  const med = d3.quantile(clean, 0.50);
-  const q3  = d3.quantile(clean, 0.75);
-  const iqr = q3 - q1;
-  const wLo = d3.min(clean.filter(v => v >= q1 - 1.5 * iqr));
-  const wHi = d3.max(clean.filter(v => v <= q3 + 1.5 * iqr));
-  const p10 = d3.quantile(clean, 0.10);
-  const p90 = d3.quantile(clean, 0.90);
-  const outliers = clean.filter(v => v < wLo || v > wHi);
-  // sample outliers (max 80 for perf)
-  const sampledOut = outliers.length > 80
-    ? outliers.filter((_, i) => i % Math.ceil(outliers.length / 80) === 0)
-    : outliers;
-  return { q1, med, q3, wLo, wHi, p10, p90, sampledOut, n: clean.length };
+/* ── Build box stats from pre-aggregated stage_stats ───────────────────── */
+// Returns a stats object in the same shape as the old calcBoxStats, but sourced
+// from the full-dataset pre-computed values in stage_stats.json.
+function buildBoxStats(precomp, n) {
+  if (!precomp) return null;
+  return {
+    q1:  precomp.q1,
+    med: precomp.median,
+    q3:  precomp.q3,
+    wLo: precomp.wLo,
+    wHi: precomp.wHi,
+    p10: precomp.p10,
+    p90: precomp.p90,
+    sampledOut: [],   // filled separately from tat_raw outlier records
+    n,
+  };
 }
 
-/* ── Extract a column from tat_raw records ──────────────────────────────── */
-function extractCol(records, col) {
-  return records.map(r => r[col]).filter(v => v != null && isFinite(v));
+/* ── Extract outlier values for one stage from tat_raw outlier records ──── */
+// Each record in tat_raw now has at most one key (the stage col it belongs to).
+function extractOutliers(records, col) {
+  return records
+    .map(r => r[col])
+    .filter(v => v != null && isFinite(v));
 }
 
 /* ── Main render ────────────────────────────────────────────────────────── */
@@ -50,15 +51,18 @@ function renderBoxPlot() {
     ? [...STAGES, totalTATStage]
     : [totalTATStage];
 
+  /* ── Load pre-computed stats for both groups ────────────────────────── */
+  const statsA = getStats(APP.dimension, APP.groupA);
+  const statsB = getStats(APP.dimension, APP.groupB);
+
   /* ── Build box data per stage per group ─────────────────────────────── */
   const boxData = allStages.map(stage => {
-    const vA = extractCol(rawA, stage.key);
-    const vB = extractCol(rawB, stage.key);
-    return {
-      stage,
-      A: calcBoxStats(vA),
-      B: calcBoxStats(vB),
-    };
+    const bsA = buildBoxStats(statsA?.[stage.key], statsA?.n);
+    const bsB = buildBoxStats(statsB?.[stage.key], statsB?.n);
+    // Attach actual outlier dots from tat_raw
+    if (bsA) bsA.sampledOut = extractOutliers(rawA, stage.key);
+    if (bsB) bsB.sampledOut = extractOutliers(rawB, stage.key);
+    return { stage, A: bsA, B: bsB };
   }).filter(d => d.A || d.B);
 
   if (!boxData.length) {

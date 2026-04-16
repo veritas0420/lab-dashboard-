@@ -1,0 +1,478 @@
+{
+  "by_location": [
+    {
+      "location": "Medical",
+      "count": 19152
+    },
+    {
+      "location": "Hospital",
+      "count": 11154
+    },
+    {
+      "location": "Plymouth",
+      "count": 2014
+    },
+    {
+      "location": "Taubman",
+      "count": 930
+    },
+    {
+      "location": "Frank",
+      "count": 518
+    },
+    {
+      "location": "Challis",
+      "count": 464
+    },
+    {
+      "location": "Pauline",
+      "count": 275
+    },
+    {
+      "location": "Canton",
+      "count": 199
+    },
+    {
+      "location": "Ann",
+      "count": 178
+    },
+    {
+      "location": "Maple",
+      "count": 125
+    },
+    {
+      "location": "Briarwood",
+      "count": 124
+    },
+    {
+      "location": "Fletcher",
+      "count": 122
+    },
+    {
+      "location": "Telegraph",
+      "count": 112
+    },
+    {
+      "location": "Huronview",
+      "count": 112
+    },
+    {
+      "location": "Concourse",
+      "count": 73
+    },
+    {
+      "location": "Ern",
+      "count": 72
+    },
+    {
+      "location": "Michigan",
+      "count": 67
+    },
+    {
+      "location": "Arnet",
+      "count": 67
+    },
+    {
+      "location": "State",
+      "count": 61
+    },
+    {
+      "location": "Carpenter",
+      "count": 59
+    },
+    {
+      "location": "Dexter",
+      "count": 54
+    },
+    {
+      "location": "Parkland",
+      "count": 53
+    },
+    {
+      "location": "Huron",
+      "count": 51
+    },
+    {
+      "location": "Fourth",
+      "count": 49
+    },
+    {
+      "location": "Green",
+      "count": 36
+    },
+    {
+      "location": "Old",
+      "count": 36
+    },
+    {
+      "location": "Farmington",
+      "count": 35
+    },
+    {
+      "location": "Stadium",
+      "count": 35
+    },
+    {
+      "location": "Jennings",
+      "count": 34
+    },
+    {
+      "location": "Varsity",
+      "count": 28
+    },
+    {
+      "location": "Ellsworth",
+      "count": 28
+    },
+    {
+      "location": "Grand",
+      "count": 25
+    },
+    {
+      "location": "Liberty",
+      "count": 22
+    },
+    {
+      "location": "Meridian",
+      "count": 21
+    },
+    {
+      "location": "Howell",
+      "count": 20
+    },
+    {
+      "location": "Little",
+      "count": 20
+    },
+    {
+      "location": "Karl",
+      "count": 19
+    },
+    {
+      "location": "Genoa",
+      "count": 18
+    },
+    {
+      "location": "Mcauley",
+      "count": 18
+    },
+    {
+      "location": "Meadowbrook",
+      "count": 18
+    },
+    {
+      "location": "Professional",
+      "count": 17
+    },
+    {
+      "location": "Arkona",
+      "count": 17
+    },
+    {
+      "location": "Jackson",
+      "count": 17
+    },
+    {
+      "location": "Lilley",
+      "count": 16
+    },
+    {
+      "location": "Cherry",
+      "count": 15
+    },
+    {
+      "location": "Latson",
+      "count": 15
+    },
+    {
+      "location": "University",
+      "count": 15
+    },
+    {
+      "location": "Orchard",
+      "count": 14
+    },
+    {
+      "location": "Highland",
+      "count": 12
+    },
+    {
+      "location": "Grove",
+      "count": 12
+    },
+    {
+      "location": "Autoclub",
+      "count": 10
+    },
+    {
+      "location": "Clark",
+      "count": 10
+    },
+    {
+      "location": "Earhart",
+      "count": 9
+    },
+    {
+      "location": "Central",
+      "count": 8
+    },
+    {
+      "location": "Towner",
+      "count": 6
+    },
+    {
+      "location": "Ascension",
+      "count": 6
+    },
+    {
+      "location": "Pioneer",
+      "count": 6
+    },
+    {
+      "location": "Industrial",
+      "count": 4
+    },
+    {
+      "location": "Egrand",
+      "count": 4
+    },
+    {
+      "location": "Packard",
+      "count": 4
+    },
+    {
+      "location": "Laboratory",
+      "count": 4
+    },
+    {
+      "location": "Main",
+      "count": 4
+    },
+    {
+      "location": "Pathology",
+      "count": 4
+    },
+    {
+      "location": "Quarter",
+      "count": 3
+    },
+    {
+      "location": "Wellness",
+      "count": 3
+    },
+    {
+      "location": "Hills",
+      "count": 3
+    },
+    {
+      "location": "Eisenhower",
+      "count": 3
+    },
+    {
+      "location": "Ave",
+      "count": 3
+    },
+    {
+      "location": "Haggerty",
+      "count": 3
+    },
+    {
+      "location": "Washtenaw",
+      "count": 2
+    },
+    {
+      "location": "Orndorf",
+      "count": 2
+    },
+    {
+      "location": "Mcewan",
+      "count": 2
+    },
+    {
+      "location": "Wixom",
+      "count": 2
+    },
+    {
+      "location": "Towne",
+      "count": 2
+    },
+    {
+      "location": "Prospect",
+      "count": 2
+    },
+    {
+      "location": "Textile",
+      "count": 2
+    },
+    {
+      "location": "Hogback",
+      "count": 2
+    },
+    {
+      "location": "Village",
+      "count": 1
+    },
+    {
+      "location": "Kercheval",
+      "count": 1
+    },
+    {
+      "location": "Dexterann",
+      "count": 1
+    },
+    {
+      "location": "Elliott",
+      "count": 1
+    },
+    {
+      "location": "Joseph",
+      "count": 1
+    },
+    {
+      "location": "Suite",
+      "count": 1
+    },
+    {
+      "location": "Golfside",
+      "count": 1
+    },
+    {
+      "location": "Hemlock",
+      "count": 1
+    },
+    {
+      "location": "Van",
+      "count": 1
+    },
+    {
+      "location": "Joes",
+      "count": 1
+    },
+    {
+      "location": "Providence",
+      "count": 1
+    },
+    {
+      "location": "Twelve",
+      "count": 1
+    },
+    {
+      "location": "Auburn",
+      "count": 1
+    },
+    {
+      "location": "Miranda",
+      "count": 1
+    },
+    {
+      "location": "Laplaisance",
+      "count": 1
+    },
+    {
+      "location": "Traditions",
+      "count": 1
+    },
+    {
+      "location": "Warwick",
+      "count": 1
+    }
+  ],
+  "by_test": [
+    {
+      "test_code": "COMP",
+      "count": 3727
+    },
+    {
+      "test_code": "CBCD",
+      "count": 1852
+    },
+    {
+      "test_code": "25HD",
+      "count": 1546
+    },
+    {
+      "test_code": "RENAL",
+      "count": 1493
+    },
+    {
+      "test_code": "HLAAB",
+      "count": 1260
+    },
+    {
+      "test_code": "UA",
+      "count": 761
+    },
+    {
+      "test_code": "ESRA",
+      "count": 739
+    },
+    {
+      "test_code": "PROTU",
+      "count": 713
+    },
+    {
+      "test_code": "UMA",
+      "count": 665
+    },
+    {
+      "test_code": "CBC",
+      "count": 607
+    },
+    {
+      "test_code": "GSS",
+      "count": 557
+    },
+    {
+      "test_code": "PT7",
+      "count": 539
+    },
+    {
+      "test_code": "ERUC",
+      "count": 499
+    },
+    {
+      "test_code": "A1C",
+      "count": 498
+    },
+    {
+      "test_code": "LIPID",
+      "count": 491
+    },
+    {
+      "test_code": "MAG",
+      "count": 477
+    },
+    {
+      "test_code": "PTT",
+      "count": 469
+    },
+    {
+      "test_code": "FRTN",
+      "count": 465
+    },
+    {
+      "test_code": "HLAS",
+      "count": 459
+    },
+    {
+      "test_code": "CRP",
+      "count": 456
+    }
+  ],
+  "by_weekday": {
+    "Weekday": 35710,
+    "Weekend": 1068
+  },
+  "summary": {
+    "total_orders": 466528,
+    "cancelled": 36778,
+    "completed": 429750,
+    "cancel_rate_pct": 7.88
+  },
+  "cancel_by_stage": {
+    "dur_order_collect": 34854,
+    "dur_collect_receipt": 35809,
+    "dur_receipt_result": 36731,
+    "dur_result_verify": 36730
+  }
+}
